@@ -1,0 +1,15 @@
+{
+  "name": "patient-appointment-modal",
+  "version": "1.0.0",
+  "description": "Patient appointment modal with MongoDB backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.5.0",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2"
+  }
+}

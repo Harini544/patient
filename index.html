@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Patient Modal Replica</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <h2 style="margin:0 0 12px 0; color:#0b4070;">Appointments</h2>
+    <table class="fake-table" aria-hidden="true">
+      <thead>
+        <tr><th>Id</th><th>Patient</th><th>Date</th><th>Time</th><th>Phone</th><th>Gender</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>482551</td><td>Samuel Mensah</td><td>2025-07-14</td><td>09:08 AM - 09:10 AM</td><td>23388865558</td><td>Male</td><td>Normal</td></tr>
+        <tr><td>493438</td><td>Ramesh C</td><td>2025-07-14</td><td>09:05 AM - 09:07 AM</td><td>23388865558</td><td>Male</td><td>Normal</td></tr>
+        <tr><td>41734</td><td>Kofi Owusu</td><td>2025-07-14</td><td>09:00 AM - 09:05 AM</td><td>23388865558</td><td>Male</td><td>Follow Up</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- overlay modal -->
+  <div class="overlay" id="overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Add/Edit Appointment">
+      <div class="modal-header">
+        <div class="header-left">
+          <div style="font-weight:600; font-size:13px; opacity:0.95; margin-right:8px;">Select Patient</div>
+          <div class="patient-select" style="flex:1;">
+            <select aria-label="select patient" id="patientSelect">
+              <option>Select Patient</option>
+              <option>Samuel Mensah</option>
+              <option>George William</option>
+              <option>Helen Jones</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div style="font-weight:600; font-size:13px; opacity:0.95; margin-right:6px;">Add New Patient</div>
+          <button class="new-btn" id="newPatientBtn">
+            <span class="plus">+</span>
+            <span>New Patient</span>
+          </button>
+          <button class="close-x" id="closeModal" title="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <form id="apptForm">
+          <!-- top row (3 columns) -->
+          <div class="row">
+            <div>
+              <label class="field-label">Date <span class="required">*</span></label>
+              <input type="text" name="date" placeholder="mm / dd / yyyy" />
+            </div>
+
+            <div>
+              <label class="field-label">Time Range <span class="required">*</span></label>
+              <div class="time-range">
+                <input type="text" name="timeRange" class="readonly" value="09:00 AM - 10:00 AM" readonly />
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">Patient Name <span class="required">*</span></label>
+              <input type="text" name="patientName" placeholder="" />
+            </div>
+          </div>
+
+          <!-- second row -->
+          <div class="row">
+            <div>
+              <label class="field-label">Gender</label>
+              <select class="select" name="gender">
+                <option>Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label">Email</label>
+              <input type="email" name="email" placeholder=""/>
+            </div>
+
+            <div>
+              <label class="field-label">Phone <span class="required">*</span></label>
+              <div style="display:flex;gap:6px;">
+                <select name="phoneCountry" style="width:90px; height:38px;" aria-label="country code">
+                  <option>233 (Gha)</option>
+                  <option>+91 (IN)</option>
+                </select>
+                <input type="tel" name="phoneNumber" placeholder="" style="flex:1;" />
+              </div>
+            </div>
+          </div>
+
+          <!-- doctor row with notes on right -->
+          <div class="row doctor-row" style="align-items:start;">
+            <div class="doctor-wrap">
+              <label class="field-label">Doctor <span class="required">*</span></label>
+
+              <div class="doctor-select" id="doctorToggle" tabindex="0">
+                <div style="font-size:13px; color:#222;">Select doctor</div>
+                <div style="font-size:13px; color:var(--muted);">▾</div>
+              </div>
+
+              <div class="doctor-list" id="doctorList" style="display:none;">
+                <div class="item">George William</div>
+                <div class="item">Helen Jones</div>
+                <div class="item">Kofi Owusu Boahene</div>
+                <div class="item">Akwasi Owusu</div>
+                <div class="item">Samuel Mensah</div>
+                <div class="item">Kofi Boahene</div>
+                <div class="item">Ramesh C</div>
+                <div class="item">Ritesh Sharma</div>
+                <div class="item">Anita Joseph</div>
+                <div class="item">Paul Mensah</div>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">Appointment Priority</label>
+              <select class="select" name="appointmentPriority">
+                <option>-Select-</option>
+                <option>Normal</option>
+                <option>Urgent</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label">Status</label>
+              <select class="select" name="status">
+                <option>-Select-</option>
+                <option>Normal</option>
+                <option>Critical</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label">Nurse</label>
+              <input type="text" name="nurse" placeholder="" />
+            </div>
+
+            <!-- notes column -->
+            <div class="notes">
+              <label class="field-label">Live Consultant (On Video Conference) <span class="required">*</span></label>
+              <select class="select" name="liveConsultant">
+                <option>-Select-</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+
+              <label class="field-label">Notes</label>
+              <textarea name="notes" placeholder="Enter notes..."></textarea>
+            </div>
+          </div>
+
+          <!-- bottom small fields -->
+          <div class="bottom-row">
+            <div>
+              <label class="field-label">case Id</label>
+              <input class="readonly" type="text" name="caseId" value="CAS1779344205" readonly />
+            </div>
+
+            <div>
+              <label class="field-label">Encounter Id</label>
+              <input class="readonly" type="text" name="encounterId" value="ENC1779344205" readonly />
+            </div>
+
+            <div>
+              <label class="field-label">Payment Mode</label>
+              <select class="select" name="paymentMode">
+                <option>Cash</option>
+                <option>Card</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label">Payment Status</label>
+              <select class="select" name="paymentStatus">
+                <option>-Select-</option>
+                <option>Paid</option>
+                <option>Pending</option>
+              </select>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="save-row">
+        <button class="btn-save" id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
